@@ -41,3 +41,7 @@ For discussion: updated=false, outline=null, records=[]; still include message a
 Use two different story seeds and check each row in A3_TEST_PLAN.md. Test V1→V2 and restoration, invalid JSON, wrong anchor, duplicate IDs, empty evidence, session isolation, export. Confirm public source pages manually. Keep result statuses Pending until actually observed. Test the optional Ollama adapter separately (ollama list and then a real free-form generation/revision) before claiming live model performance. Ollama does not provide automatic similar-work retrieval. A3 user testing should evaluate the same workspace rather than an external document; only the backend response is simulated.
 
 Student leads research questions, design requirements, participant study and interpretation; this implementation and test scaffolding are AI-assisted. No user-study findings are asserted here.
+
+## Researcher preparation aid
+
+See [A3_RESEARCHER_PROMPT.md](A3_RESEARCHER_PROMPT.md) for a structured response prompt. The researcher panel is a local facilitator control, not a separate authenticated account. Keep it closed during participant interaction. For testing, first use the sample JSON and a synthetic case, then prepare evidence for the participant's actual idea. Export privately before resetting.

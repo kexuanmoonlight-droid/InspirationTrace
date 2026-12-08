@@ -185,3 +185,11 @@ The [original student-exported Chinese V5.4 JSON](evidence/V5_4_Chinese_scripted
 
 ## 2026-12-08 — V6 A3 evaluation branch
 New checks are defined in A3_TEST_PLAN.md and test_evaluation_mode.py. No A3 user-test results or local-model performance claims are made. A2 test results above are historical. Research-assisted outputs are simulated at system level; event timings are scoped to the recorded workflow. V6 automated and manual results must be recorded after execution.
+
+
+### V6 developer-side checks — 2026-12-08 (AI-assisted development environment)
+
+- Python unittest discovery: **30/30 passed** (19 existing tests, 11 new validation tests). Embedded JavaScript and evaluation.js syntax checks passed. The original and new source files were compared to the GitHub blob hashes before the follow-up repair.
+- Local Python HTTP smoke: GET / returned 200; valid POST /api/evaluation returned 200; absent phrase anchor returned 400. No live AI call or external retrieval was tested.
+- Chromium direct URL navigation was blocked by the execution environment. A separate offline DOM harness used the actual HTML/JS, a storage shim, and a fetch bridge to the actual local Python HTTP server. It used fictional developer fixtures, not participant data. The initial walkthrough exposed a disabled Refresh Sources button after a researcher response. The UI busy-state sync was corrected, and the same walkthrough was rerun: **24/24 DOM checks passed**. Covered arbitrary input, no automatic chat/search in research mode, simulated storage reload, invalid JSON and invalid anchors, generation/evidence separation, bidirectional hover, reference/review flags, selected-reference context, revision and discussion-only turns, restoring version history, JSON serialization (download delivery intercepted), reset/session isolation, empty evidence, manual evidence attachment, and original offline V1–V3/restore. No JS exceptions observed.
+- Browser navigation, native browser storage and actual file download on the student's Windows device still require manual acceptance. Real links require manual content checks. Ollama and cloud generation/search remain unverified; no user evaluation has yet been conducted. No claims about originality, automated retrieval quality or model speed follow from these checks.

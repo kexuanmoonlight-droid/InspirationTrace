@@ -14,6 +14,7 @@ function syncEvaluation(){
   $("pendingNotice").textContent=s.pending?"Researcher-assisted response pending. No automatic AI call is being made.":"";
   $("send").disabled=busy||!!s.pending;
   $("restore").disabled=busy||!!s.pending||!current();
+  $("rescan").disabled=busy||!!s.pending||!current();
   $("versions").disabled=busy||!!s.pending;
   $("runMode").disabled=busy||!!s.pending;
   $("newProject").disabled=busy||!!s.pending;
@@ -69,10 +70,7 @@ async function applyResearchResponse(){
   try{
     const response=JSON.parse($("researchResponse").value);
     const result=await api("/api/evaluation",{mode:"research",action:"turn",response});
-    if(s.pending?.id!==pending.id||current()?.number!==(pending.baseVersion??undefined)){
-      // Empty project has no current version.
-      if(s.pending?.id!==pending.id||(current()?.number??null)!==pending.baseVersion)throw Error("Request context changed.");
-    }
+    if(s.pending?.id!==pending.id||(current()?.number??null)!==pending.baseVersion)throw Error("Request context changed.");
     s.messages.push({role:"assistant",text:"[RESEARCHER-ASSISTED · "+result.generation.method+"] "+result.message});
     if(!Array.isArray(s.turnRecords))s.turnRecords=[];
     s.turnRecords.push({request:pending,generation:result.generation,updated:result.updated});
@@ -112,7 +110,7 @@ async function attachEvaluationEvidence(){
   finally{busy=false;syncEvaluation()}
 }
 function initEvaluation(){
-  $("researchToggle").onclick=()=>{$("researchPanel").hidden=!$("researchPanel").hidden;syncEvaluation()};
+  $("researchToggle").onclick=()=>{$("researchPanel").hidden=!$("researchPanel").hidden;syncEvaluation();if(!$("researchPanel").hidden)$("researchPanel").scrollIntoView({block:"start"})};
   $("saveParticipant").onclick=()=>{
     if(s.messages.length||s.versions.length||s.pending){feedback("Start a new project to change participant ID.");return}
     const value=$("participant").value.trim();

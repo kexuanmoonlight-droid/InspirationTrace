@@ -121,3 +121,6 @@ Following the English localisation and automated regression checks, the student 
 
 ## 2026-12-08 — A3 evaluation iteration (AI-assisted implementation)
 The student identified that fixed scenarios undermine free ideation while external-document testing bypasses the actual prototype. The student authorised a separate evaluation branch preserving the A2 interface and hover-link design. Added researcher-assisted request/response validation, version-bound evidence, generation-context records, per-project anonymous IDs, new-project reset and event export. Local model adapter retained; manual evidence can be attached. Actual A3 browser acceptance, local inference and participant evaluation remain pending. Research questions, design choices, testing and interpretation are student-led; code and test scaffolding are AI-assisted.
+
+### V6 preflight repair (AI-assisted)
+A developer DOM test found Refresh Sources disabled after loading a researcher response, because rendering occurred while the busy flag was set. Fixed the shared button-state synchronisation and added researcher-panel feedback and scrolling. The repeat DOM walkthrough passed 24/24 checks under the offline harness; the student's Windows acceptance remains pending. See TEST_REPORT.md for scope and limitations.
