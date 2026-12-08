@@ -1,0 +1,25 @@
+{
+  "message": "Here is a researcher-supplied outline for the test seed.",
+  "updated": true,
+  "outline": {
+    "title": "Example outline",
+    "sections": [
+      {
+        "heading": "Opening",
+        "text": "Replace this sentence with the actual participant-specific story."
+      },
+      {
+        "heading": "Conflict",
+        "text": "Replace this sentence with the actual conflict."
+      }
+    ]
+  },
+  "change_summary": "Initial researcher-supplied version",
+  "generation": {
+    "method": "manual",
+    "tool": "Researcher",
+    "context_note": "Mechanics-only example. Replace with actual inputs and tool details.",
+    "supplied_references": []
+  },
+  "records": []
+}

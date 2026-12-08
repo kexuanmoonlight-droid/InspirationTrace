@@ -1,3 +1,7 @@
+# InspirationTrace — A3 Evaluation branch (V6.0)
+
+See [A3 evaluation guide](A3_EVALUATION_GUIDE.md) and [preflight test plan](A3_TEST_PLAN.md). Research-assisted responses and candidate works are researcher-supplied; no automatic AI/search runs in this mode. The A2 README below is retained as historical context (its word count applies only to the original A2 text). V6 uses separate browser storage and requires a new project to change modes after a turn.
+
 # InspirationTrace — A2 Prototype (V5.5 English)
 
 **README prose word count: 579 words** (excluding code blocks and URLs).

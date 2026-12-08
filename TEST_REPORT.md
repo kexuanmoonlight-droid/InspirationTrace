@@ -181,3 +181,7 @@ The student reported completing the full English V5.5 browser walkthrough with n
 ## Archived V5.4 student export — independently inspectable evidence (23 November 2026)
 
 The [original student-exported Chinese V5.4 JSON](evidence/V5_4_Chinese_scripted_test_export.json) records **three** scripted outline versions, **six** dialogue messages and the candidate-work records stored for each version. It has been checked for common secret-key strings, email addresses and local-user paths before publication. The V2 cards were marked selected and reviewed in this export; other version records retain their own states. This evidence documents **historical V5.4 scripted interaction and saved state**, not V5.5 English output, real LLM generation, automated discovery, validated thematic similarity or originality assessment. The authentic export timestamp and contents were not rewritten.
+
+
+## 2026-12-08 — V6 A3 evaluation branch
+New checks are defined in A3_TEST_PLAN.md and test_evaluation_mode.py. No A3 user-test results or local-model performance claims are made. A2 test results above are historical. Research-assisted outputs are simulated at system level; event timings are scoped to the recorded workflow. V6 automated and manual results must be recorded after execution.

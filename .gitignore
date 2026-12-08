@@ -15,3 +15,7 @@ Thumbs.db
 .vscode/
 # Temporary exports (do not commit personal stories without review)
 exports/
+
+# A3 participant data must stay private
+InspirationTrace_*_project.json
+participant_data/

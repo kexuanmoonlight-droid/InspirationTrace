@@ -7,6 +7,7 @@ from urllib.error import HTTPError, URLError
 from pathlib import Path
 import json, os, re
 from offline_modes import mock_chat, demo_evidence, ollama_chat, ollama_available
+from evaluation_mode import validate_evaluation
 
 ROOT=Path(__file__).resolve().parent
 HOST='127.0.0.1'
@@ -103,13 +104,16 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path=='/api/status':return reply(self,200,{'configured':bool(os.getenv('OPENAI_API_KEY')),'model':GEN_MODEL,'searchModel':SEARCH_MODEL,'search':'provider_web_search_when_requested','mode':DEFAULT_MODE,'ollamaModels':ollama_available()})
         return super().do_GET()
     def do_POST(self):
-        if self.path not in ('/api/chat','/api/evidence'):return reply(self,404,{'error':'Not found'})
+        if self.path not in ('/api/chat','/api/evidence','/api/evaluation'):return reply(self,404,{'error':'Not found'})
         try:
             size=int(self.headers.get('Content-Length','0'))
             if not 0<size<=200000:raise ValueError('Request body is empty or too long.')
             payload=json.loads(self.rfile.read(size))
             if not isinstance(payload,dict):raise ValueError('Request body must be a JSON object.')
             mode=str(payload.get('mode',DEFAULT_MODE)).lower()
+            if self.path=='/api/evaluation':
+                if mode!='research': raise ValueError('Evaluation validation requires research mode.')
+                return reply(self,200,validate_evaluation(payload,valid_outline))
             if mode not in ('demo','ollama','openai'):raise ValueError('Unknown run mode.')
             if self.path=='/api/chat':
                 data=mock_chat(payload) if mode=='demo' else (ollama_chat(payload,SYSTEM,valid_outline) if mode=='ollama' else chat(payload))
@@ -122,5 +126,5 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 
 if __name__=='__main__':
-    print('InspirationTrace V5: http://'+HOST+':'+str(PORT),'Default mode:',DEFAULT_MODE,'Cloud generation:',GEN_MODEL,'Cloud search:',SEARCH_MODEL)
+    print('InspirationTrace V6 A3: http://'+HOST+':'+str(PORT),'Default mode:',DEFAULT_MODE,'Cloud generation:',GEN_MODEL,'Cloud search:',SEARCH_MODEL)
     ThreadingHTTPServer((HOST,PORT),Handler).serve_forever()

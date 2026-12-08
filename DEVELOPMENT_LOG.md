@@ -117,3 +117,7 @@ After the student confirmed the V5.4 offline interaction and JSON export, the st
 ## 23 November 2026 — student acceptance of final English prototype
 
 Following the English localisation and automated regression checks, the student independently reported completing all V5.5 English browser tests successfully, with no observed issues, and provided additional screenshots for final coursework preparation. The accepted scope remains the transparently scripted three-round creative/review interaction, version restore, linked thematic cards and export. Open-ended generative AI and automated source retrieval remain unverified due to the earlier API credit constraint. Coursework report and storyboard were then aligned with this accepted implementation.
+
+
+## 2026-12-08 — A3 evaluation iteration (AI-assisted implementation)
+The student identified that fixed scenarios undermine free ideation while external-document testing bypasses the actual prototype. The student authorised a separate evaluation branch preserving the A2 interface and hover-link design. Added researcher-assisted request/response validation, version-bound evidence, generation-context records, per-project anonymous IDs, new-project reset and event export. Local model adapter retained; manual evidence can be attached. Actual A3 browser acceptance, local inference and participant evaluation remain pending. Research questions, design choices, testing and interpretation are student-led; code and test scaffolding are AI-assisted.
