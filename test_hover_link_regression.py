@@ -40,6 +40,26 @@ class HoverLinkRegression(unittest.TestCase):
         self.assertIn('selected:old?Boolean(old.selected):false', self.frontend)
         self.assertIn('reviewed:old?Boolean(old.reviewed):false', self.frontend)
 
+    def test_new_project_reset_preserves_existing_workflows(self):
+        """A fresh scripted test should not require browser developer tools."""
+        for feature in (
+            'id="newProject"',
+            'function resetProject()',
+            "window.confirm(",
+            's=defaultState()',
+            'localStorage.removeItem(KEY)',
+            "$('message').value=''",
+            "changeMode('demo')",
+            "$('newProject').addEventListener('click',resetProject)",
+        ):
+            with self.subTest(feature=feature):
+                self.assertIn(feature, self.frontend)
+        # Reset is additive: these original interaction paths must remain.
+        for feature in ('function send()', 'function renderLinkedText(p,text,related)',
+                        'function focusRecord(id,scroll)', "$('clear').addEventListener('click'"):
+            with self.subTest(feature=feature):
+                self.assertIn(feature, self.frontend)
+
     def test_memory_anchor_is_present(self):
         result=mock_chat({'message':'A story about selling memories'})
         records=demo_evidence({'outline':result['outline']})['records']
